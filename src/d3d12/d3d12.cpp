@@ -28,6 +28,7 @@ Logger Logger::s_instance("d3d12.log");
 
 extern "C" HRESULT WINAPI
 D3D12CreateDevice(IUnknown *pAdapter, D3D_FEATURE_LEVEL MinimumFeatureLevel, REFIID riid, void **ppDevice) {
+  ERR("D3D12CreateDevice: partially implemented");
 
   Com<IDXGIAdapter> dxgi_adapter = nullptr;
   Com<IDXGIFactory> dxgi_factory = nullptr;
@@ -67,6 +68,7 @@ D3D12CreateDevice(IUnknown *pAdapter, D3D_FEATURE_LEVEL MinimumFeatureLevel, REF
 
 extern "C" HRESULT WINAPI
 D3D12GetInterface(REFCLSID rcslid, REFIID iid, void **debug) {
+  ERR("D3D12GetInterface: Not implemented");
   return E_NOINTERFACE;
 }
 
@@ -77,6 +79,18 @@ DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved) {
 
   DisableThreadLibraryCalls(instance);
   return TRUE;
+}
+
+extern "C" HRESULT WINAPI
+D3D12EnableExperimentalFeatures(UINT NumFeatures, const IID *pIIDs, void *pConfigurationStructs, UINT *pConfigurationStructSizes) {
+  ERR("D3D12EnableExperimentalFeatures: Not implemented");
+  return E_NOINTERFACE;
+}
+
+extern "C" HRESULT WINAPI
+D3D12GetDebugInterface(REFIID iid, void **debug) {
+  ERR("D3D12GetDebugInterface: Not implemented");
+  return E_NOINTERFACE;
 }
 
 } // namespace dxmt
