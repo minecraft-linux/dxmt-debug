@@ -585,17 +585,17 @@ public:
     HRESULT hr = S_OK;
     hr = ValidateHeapProperties(&heap_desc.Properties, heap_desc.Flags, advertise_numa_);
     if (FAILED(hr)) {
-      ERR("CreatePlacedResource: ValidateHeapProperties", hr "\n");
+      ERR("CreatePlacedResource: ValidateHeapProperties", hr, "\n");
       return hr;
     }
     hr = ValidateResourceDescs(pDesc, &heap_desc.Properties);
     if (FAILED(hr)) {
-      ERR("CreatePlacedResource: ValidateResourceDescs", hr "\n");
+      ERR("CreatePlacedResource: ValidateResourceDescs", hr, "\n");
       return hr;
     }
     hr = ValidateResourceStates(InitialState, &heap_desc.Properties);
     if (FAILED(hr)) {
-      ERR("CreatePlacedResource: ValidateResourceStates", hr "\n");
+      ERR("CreatePlacedResource: ValidateResourceStates", hr, "\n");
       return hr;
     }
     switch (pDesc->Dimension) {
@@ -608,7 +608,7 @@ public:
     default:
       break;
     }
-    ERR("CreatePlacedResource: invalid arg", pDesc->Dimension "\n");
+    ERR("CreatePlacedResource: invalid arg", pDesc->Dimension, "\n");
     return E_INVALIDARG;
   };
 
