@@ -1213,9 +1213,16 @@ HRESULT
 CreateD3D12Device(IMTLDXGIAdapter *adapter, const IID &riid, void **ppDevice) {
   auto device = Com(new MTLD3D12DeviceImpl(adapter));
   HRESULT hr = device->Initialize();
-  if (FAILED(hr))
+  if (FAILED(hr)) {
+    DEBUG("CreateD3D12Device: device->Initialize failed ", hr, "\n");
     return hr;
-  return device->QueryInterface(riid, ppDevice);
+  }
+  hr = device->QueryInterface(riid, ppDevice);
+  if (FAILED(hr)) {
+    DEBUG("CreateD3D12Device: device->QueryInterface failed ", hr, "\n");
+    return hr;
+  }
+  return 0;
 };
 
 } // namespace dxmt
