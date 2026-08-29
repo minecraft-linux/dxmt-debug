@@ -576,20 +576,28 @@ public:
       const D3D12_CLEAR_VALUE *OptimizedClearValue, REFIID riid, void **ppResource
   ) {
     InitReturnPtr(ppResource);
-    if (!pHeap)
+    if (!pHeap) {
+      ERR("CreatePlacedResource: pHeap == null E_INVALIDARG\n");
       return E_INVALIDARG;
+    }
     auto d3d12heap = static_cast<MTLD3D12Heap *>(pHeap);
     auto heap_desc = d3d12heap->GetDesc();
     HRESULT hr = S_OK;
     hr = ValidateHeapProperties(&heap_desc.Properties, heap_desc.Flags, advertise_numa_);
-    if (FAILED(hr))
+    if (FAILED(hr)) {
+      ERR("CreatePlacedResource: ValidateHeapProperties", hr, "\n");
       return hr;
+    }
     hr = ValidateResourceDescs(pDesc, &heap_desc.Properties);
-    if (FAILED(hr))
+    if (FAILED(hr)) {
+      ERR("CreatePlacedResource: ValidateResourceDescs", hr, "\n");
       return hr;
+    }
     hr = ValidateResourceStates(InitialState, &heap_desc.Properties);
-    if (FAILED(hr))
+    if (FAILED(hr)) {
+      ERR("CreatePlacedResource: ValidateResourceStates", hr, "\n");
       return hr;
+    }
     switch (pDesc->Dimension) {
     case D3D12_RESOURCE_DIMENSION_TEXTURE1D:
     case D3D12_RESOURCE_DIMENSION_TEXTURE2D:
@@ -600,6 +608,7 @@ public:
     default:
       break;
     }
+    ERR("CreatePlacedResource: invalid arg", pDesc->Dimension, "\n");
     return E_INVALIDARG;
   };
 
@@ -608,6 +617,7 @@ public:
       const D3D12_RESOURCE_DESC *pDesc, D3D12_RESOURCE_STATES InitialState,
       const D3D12_CLEAR_VALUE *OptimizedClearValue, REFIID riid, void **resource
   ) {
+    ERR("CreateReservedResource: not imp\n");
     return E_NOTIMPL;
   };
 
@@ -615,16 +625,19 @@ public:
   CreateSharedHandle(
       ID3D12DeviceChild *object, const SECURITY_ATTRIBUTES *attributes, DWORD access, const WCHAR *name, HANDLE *handle
   ) {
+    ERR("CreateSharedHandle: not imp\n");
     return E_NOTIMPL;
   };
 
   HRESULT STDMETHODCALLTYPE
   OpenSharedHandle(HANDLE handle, REFIID riid, void **object) {
+    ERR("OpenSharedHandle: not imp\n");
     return E_NOTIMPL;
   };
 
   HRESULT STDMETHODCALLTYPE
   OpenSharedHandleByName(const WCHAR *name, DWORD access, HANDLE *handle) {
+    ERR("OpenSharedHandleByName: not imp\n");
     return E_NOTIMPL;
   };
 
@@ -635,6 +648,7 @@ public:
 
   HRESULT STDMETHODCALLTYPE
   Evict(UINT ObjectCount, ID3D12Pageable *const *objects) {
+    ERR("Evict: not imp\n");
     return E_NOTIMPL;
   };
 
@@ -765,6 +779,7 @@ public:
 
   HRESULT STDMETHODCALLTYPE
   SetStablePowerState(WINBOOL Enable) {
+    ERR("SetStablePowerState: not impl ", Enable, "\n");
     return E_NOTIMPL;
   };
 
@@ -792,6 +807,7 @@ public:
 
   HRESULT STDMETHODCALLTYPE
   CreatePipelineLibrary(const void *blob, SIZE_T blob_size, REFIID iid, void **lib) {
+    ERR("CreatePipelineLibrary: not imp\n");
     return E_NOTIMPL;
   };
 
@@ -800,11 +816,13 @@ public:
       ID3D12Fence *const *pFences, const UINT64 *pValues, UINT FenceCount, D3D12_MULTIPLE_FENCE_WAIT_FLAGS Flags,
       HANDLE hEvent
   ) {
+    ERR("SetEventOnMultipleFenceCompletion: not imp\n");
     return E_NOTIMPL;
   };
 
   HRESULT STDMETHODCALLTYPE
   SetResidencyPriority(UINT ObjectCount, ID3D12Pageable *const *pObjects, const D3D12_RESIDENCY_PRIORITY *pPriorities) {
+    ERR("SetResidencyPriority: not imp\n");
     return E_NOTIMPL;
   };
 
@@ -1031,11 +1049,13 @@ public:
 
   HRESULT STDMETHODCALLTYPE
   OpenExistingHeapFromAddress(const void *pAddress, REFIID riid, void **ppHeap) {
+    ERR("OpenExistingHeapFromAddress: not imp\n");
     return E_NOTIMPL;
   }
 
   HRESULT STDMETHODCALLTYPE
   OpenExistingHeapFromFileMapping(HANDLE hFileMapping, REFIID riid, void **ppHeap) {
+    ERR("OpenExistingHeapFromFileMapping: not imp\n");
     return E_NOTIMPL;
   }
 
@@ -1044,6 +1064,7 @@ public:
       D3D12_RESIDENCY_FLAGS Flags, UINT NumObjects, ID3D12Pageable *const *ppObjects, ID3D12Fence *pFence,
       UINT64 FenceValue
   ) {
+    ERR("EnqueueMakeResident: not imp\n");
     return E_NOTIMPL;
   }
 
@@ -1051,11 +1072,13 @@ public:
   CreateCommandList1(
       UINT NodeMask, D3D12_COMMAND_LIST_TYPE Type, D3D12_COMMAND_LIST_FLAGS Flags, REFIID riid, void **ppCommandList
   ) {
+    ERR("CreateCommandList1: not imp\n");
     return E_NOTIMPL;
   }
 
   HRESULT STDMETHODCALLTYPE
   CreateProtectedResourceSession(const D3D12_PROTECTED_RESOURCE_SESSION_DESC *pDesc, REFIID riid, void **ppSession) {
+    ERR("CreateProtectedResourceSession: not imp\n");
     return E_NOTIMPL;
   }
 
@@ -1065,11 +1088,13 @@ public:
       D3D12_RESOURCE_STATES InitialState, const D3D12_CLEAR_VALUE *OptimizedClearValue,
       ID3D12ProtectedResourceSession *pSession, REFIID riid, void **ppResource
   ) {
+    ERR("CreateCommittedResource1: not imp\n");
     return E_NOTIMPL;
   }
 
   HRESULT STDMETHODCALLTYPE
   CreateHeap1(const D3D12_HEAP_DESC *pDesc, ID3D12ProtectedResourceSession *pSession, REFIID riid, void **ppHeap) {
+    ERR("CreateHeap1: not imp\n");
     return E_NOTIMPL;
   }
 
@@ -1079,6 +1104,7 @@ public:
       const D3D12_CLEAR_VALUE *OptimizedClearValue, ID3D12ProtectedResourceSession *pSession, REFIID riid,
       void **ppResource
   ) {
+    ERR("CreateReservedResource1: not imp\n");
     return E_NOTIMPL;
   }
 
@@ -1213,9 +1239,16 @@ HRESULT
 CreateD3D12Device(IMTLDXGIAdapter *adapter, const IID &riid, void **ppDevice) {
   auto device = Com(new MTLD3D12DeviceImpl(adapter));
   HRESULT hr = device->Initialize();
-  if (FAILED(hr))
+  if (FAILED(hr)) {
+    DEBUG("CreateD3D12Device: device->Initialize failed ", hr, "\n");
     return hr;
-  return device->QueryInterface(riid, ppDevice);
+  }
+  hr = device->QueryInterface(riid, ppDevice);
+  if (FAILED(hr)) {
+    DEBUG("CreateD3D12Device: device->QueryInterface failed ", hr, "\n");
+    return hr;
+  }
+  return 0;
 };
 
 } // namespace dxmt
