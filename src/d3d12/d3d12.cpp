@@ -28,7 +28,7 @@ Logger Logger::s_instance("d3d12.log");
 
 extern "C" HRESULT WINAPI
 D3D12CreateDevice(IUnknown *pAdapter, D3D_FEATURE_LEVEL MinimumFeatureLevel, REFIID riid, void **ppDevice) {
-  ERR("D3D12CreateDevice: partially implemented");
+  ERR("D3D12CreateDevice: partially implemented: min f", MinimumFeatureLevel);
 
   Com<IDXGIAdapter> dxgi_adapter = nullptr;
   Com<IDXGIFactory> dxgi_factory = nullptr;
@@ -40,6 +40,7 @@ D3D12CreateDevice(IUnknown *pAdapter, D3D_FEATURE_LEVEL MinimumFeatureLevel, REF
   HRESULT hr;
 
   if (!pAdapter) {
+    ERR("D3D12CreateDevice: without DXGI adapter");
     hr = CreateDXGIFactory1(IID_PPV_ARGS(&dxgi_factory));
 
     if (FAILED(hr)) {
@@ -52,6 +53,7 @@ D3D12CreateDevice(IUnknown *pAdapter, D3D_FEATURE_LEVEL MinimumFeatureLevel, REF
       return hr;
     }
   } else {
+    ERR("D3D12CreateDevice: by DXGI adapter");
     dxgi_adapter = com_cast<IDXGIAdapter>(pAdapter);
   }
 
@@ -60,10 +62,15 @@ D3D12CreateDevice(IUnknown *pAdapter, D3D_FEATURE_LEVEL MinimumFeatureLevel, REF
     return hr;
   }
 
-  if (!ppDevice)
+  if (!ppDevice) {
+    ERR("D3D12CreateDevice: no ppDevice");
     return S_FALSE;
+  }
 
-  return dxmt::CreateD3D12Device(dxgi_adapter_mtl.ptr(), riid, ppDevice);
+  ERR("D3D12CreateDevice: dxmt::CreateD3D12Device");
+  hr = dxmt::CreateD3D12Device(dxgi_adapter_mtl.ptr(), riid, ppDevice);
+  ERR("D3D12CreateDevice: dxmt::CreateD3D12Device ", hr);
+  return hr;
 }
 
 extern "C" HRESULT WINAPI
